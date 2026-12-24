@@ -1,0 +1,2774 @@
+{
+  "schema_version": "1.0.0",
+  "currency": "INR",
+  "updated_at": "2026-12-24",
+  "disclaimer": "Prices are approximate Indian hobbyist retail estimates (INR) for planning only, not live quotes. Always double-check vendor listings and board silkscreen revisions before ordering or powering.",
+  "parts": [
+    {
+      "library_id": "esp32_devkit_v1",
+      "name": "ESP32 DevKit v1 (30-pin, WROOM-32)",
+      "category": "mcu",
+      "manufacturer": "Espressif Systems",
+      "operating_voltage_min": 4.5,
+      "operating_voltage_max": 9.0,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 80,
+      "max_current_ma": 500,
+      "max_output_current_ma": 500,
+      "price_inr": 399,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 51.4,
+        "w": 28.0,
+        "h": 13.0
+      },
+      "mass_g": 10,
+      "safety_tags": [],
+      "notes": "3.3V logic ONLY \u2014 GPIOs are NOT 5V tolerant. GPIO34/35/36/39 are input-only. Onboard AMS1117-3.3 regulator feeds 3V3 pin from VIN/USB (~500mA practical budget).",
+      "pins": [
+        {
+          "name": "VIN",
+          "type": "power_in",
+          "voltage_nominal": 5.0,
+          "voltage_max": 9.0,
+          "max_current_ma": 800,
+          "notes": "5V regulated input recommended"
+        },
+        {
+          "name": "3V3",
+          "type": "power_out",
+          "voltage_nominal": 3.3,
+          "voltage_max": 3.6,
+          "max_current_ma": 500
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "GPIO12",
+          "type": "digital_io",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "adc"
+          ],
+          "notes": "Strapping pin \u2014 avoid pulling high at boot"
+        },
+        {
+          "name": "GPIO13",
+          "type": "digital_io",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "adc"
+          ]
+        },
+        {
+          "name": "GPIO14",
+          "type": "digital_io",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "adc"
+          ]
+        },
+        {
+          "name": "GPIO16",
+          "type": "uart_rx",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "uart2_rx"
+          ]
+        },
+        {
+          "name": "GPIO17",
+          "type": "uart_tx",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "uart2_tx"
+          ]
+        },
+        {
+          "name": "GPIO18",
+          "type": "digital_io",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "spi_sck"
+          ]
+        },
+        {
+          "name": "GPIO19",
+          "type": "digital_io",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "spi_miso"
+          ]
+        },
+        {
+          "name": "GPIO21",
+          "type": "i2c_sda",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "i2c_sda"
+          ]
+        },
+        {
+          "name": "GPIO22",
+          "type": "i2c_scl",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "i2c_scl"
+          ]
+        },
+        {
+          "name": "GPIO23",
+          "type": "digital_io",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "spi_mosi"
+          ]
+        },
+        {
+          "name": "GPIO25",
+          "type": "digital_io",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "dac",
+            "adc"
+          ]
+        },
+        {
+          "name": "GPIO26",
+          "type": "digital_io",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "dac",
+            "adc"
+          ]
+        },
+        {
+          "name": "GPIO27",
+          "type": "digital_io",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "adc"
+          ]
+        },
+        {
+          "name": "GPIO32",
+          "type": "digital_io",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "adc"
+          ]
+        },
+        {
+          "name": "GPIO33",
+          "type": "digital_io",
+          "voltage_max": 3.3,
+          "max_current_ma": 40,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "adc"
+          ]
+        },
+        {
+          "name": "GPIO34",
+          "type": "digital_in",
+          "voltage_max": 3.3,
+          "max_current_ma": 0,
+          "capabilities": [
+            "input_only",
+            "adc"
+          ]
+        },
+        {
+          "name": "GPIO35",
+          "type": "digital_in",
+          "voltage_max": 3.3,
+          "max_current_ma": 0,
+          "capabilities": [
+            "input_only",
+            "adc"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "arduino_uno_r3",
+      "name": "Arduino Uno R3 (ATmega328P compatible)",
+      "category": "mcu",
+      "manufacturer": "Arduino / Microchip",
+      "operating_voltage_min": 5.0,
+      "operating_voltage_max": 12.0,
+      "logic_voltage": 5.0,
+      "typical_current_ma": 50,
+      "max_current_ma": 200,
+      "max_output_current_ma": 400,
+      "price_inr": 450,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 68.6,
+        "w": 53.4,
+        "h": 15.0
+      },
+      "mass_g": 25,
+      "safety_tags": [],
+      "notes": "5V logic. 20mA recommended per GPIO pin, 40mA absolute max, 200mA total chip limit.",
+      "pins": [
+        {
+          "name": "VIN",
+          "type": "power_in",
+          "voltage_nominal": 9.0,
+          "voltage_max": 12.0
+        },
+        {
+          "name": "5V",
+          "type": "power_out",
+          "voltage_nominal": 5.0,
+          "voltage_max": 5.5,
+          "max_current_ma": 400
+        },
+        {
+          "name": "3V3",
+          "type": "power_out",
+          "voltage_nominal": 3.3,
+          "voltage_max": 3.6,
+          "max_current_ma": 50
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "D0",
+          "type": "uart_rx",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "uart_rx"
+          ]
+        },
+        {
+          "name": "D1",
+          "type": "uart_tx",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "uart_tx"
+          ]
+        },
+        {
+          "name": "D2",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "interrupt"
+          ]
+        },
+        {
+          "name": "D3",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "interrupt"
+          ]
+        },
+        {
+          "name": "D4",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "D5",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "pwm"
+          ]
+        },
+        {
+          "name": "D6",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "pwm"
+          ]
+        },
+        {
+          "name": "D7",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "D8",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "D9",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "pwm"
+          ]
+        },
+        {
+          "name": "D10",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "spi_ss"
+          ]
+        },
+        {
+          "name": "D11",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "pwm",
+            "spi_mosi"
+          ]
+        },
+        {
+          "name": "D12",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "spi_miso"
+          ]
+        },
+        {
+          "name": "D13",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "spi_sck"
+          ]
+        },
+        {
+          "name": "A0",
+          "type": "analog_in",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "adc"
+          ]
+        },
+        {
+          "name": "A1",
+          "type": "analog_in",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "adc"
+          ]
+        },
+        {
+          "name": "A4",
+          "type": "i2c_sda",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "adc",
+            "i2c_sda"
+          ]
+        },
+        {
+          "name": "A5",
+          "type": "i2c_scl",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "adc",
+            "i2c_scl"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "arduino_nano_v3",
+      "name": "Arduino Nano V3 (ATmega328P)",
+      "category": "mcu",
+      "manufacturer": "Arduino / Microchip",
+      "operating_voltage_min": 5.0,
+      "operating_voltage_max": 12.0,
+      "logic_voltage": 5.0,
+      "typical_current_ma": 40,
+      "max_current_ma": 200,
+      "max_output_current_ma": 300,
+      "price_inr": 299,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 45.0,
+        "w": 18.0,
+        "h": 12.0
+      },
+      "mass_g": 7,
+      "safety_tags": [],
+      "pins": [
+        {
+          "name": "VIN",
+          "type": "power_in",
+          "voltage_nominal": 9.0,
+          "voltage_max": 12.0
+        },
+        {
+          "name": "5V",
+          "type": "power_out",
+          "voltage_nominal": 5.0,
+          "voltage_max": 5.5,
+          "max_current_ma": 300
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "D2",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "interrupt"
+          ]
+        },
+        {
+          "name": "D3",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "pwm"
+          ]
+        },
+        {
+          "name": "D5",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "pwm"
+          ]
+        },
+        {
+          "name": "D6",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "pwm"
+          ]
+        },
+        {
+          "name": "D9",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "pwm"
+          ]
+        },
+        {
+          "name": "D10",
+          "type": "digital_io",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "pwm"
+          ]
+        },
+        {
+          "name": "A4",
+          "type": "i2c_sda",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "adc",
+            "i2c_sda"
+          ]
+        },
+        {
+          "name": "A5",
+          "type": "i2c_scl",
+          "voltage_max": 5.0,
+          "max_current_ma": 20,
+          "capabilities": [
+            "gpio",
+            "adc",
+            "i2c_scl"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "l298n_driver",
+      "name": "L298N Dual H-Bridge Motor Driver Module",
+      "category": "motor_driver",
+      "manufacturer": "STMicroelectronics",
+      "operating_voltage_min": 5.0,
+      "operating_voltage_max": 35.0,
+      "logic_voltage": 5.0,
+      "typical_current_ma": 36,
+      "max_current_ma": 2000,
+      "max_output_current_ma": 2000,
+      "price_inr": 175,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.st.com/resource/en/datasheet/l298.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 43.0,
+        "w": 43.0,
+        "h": 27.0
+      },
+      "mass_g": 26,
+      "safety_tags": [
+        "high_current"
+      ],
+      "notes": "Drops ~1.8\u20132.5V across bipolar H-bridge outputs. Accepts 3.3V logic high (VIH min 2.3V). Onboard 5V regulator jumper enabled when VMS <= 12V.",
+      "pins": [
+        {
+          "name": "VMS",
+          "type": "power_in",
+          "voltage_nominal": 7.4,
+          "voltage_max": 35.0,
+          "max_current_ma": 2000,
+          "notes": "Motor supply input (+12V terminal)"
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "5V_OUT",
+          "type": "power_out",
+          "voltage_nominal": 5.0,
+          "voltage_max": 5.2,
+          "max_current_ma": 500,
+          "notes": "5V from onboard 78M05 when jumper is fitted and VMS 7-12V"
+        },
+        {
+          "name": "ENA",
+          "type": "enable",
+          "voltage_max": 7.0,
+          "capabilities": [
+            "pwm"
+          ]
+        },
+        {
+          "name": "IN1",
+          "type": "digital_in",
+          "voltage_max": 7.0,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "IN2",
+          "type": "digital_in",
+          "voltage_max": 7.0,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "IN3",
+          "type": "digital_in",
+          "voltage_max": 7.0,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "IN4",
+          "type": "digital_in",
+          "voltage_max": 7.0,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "ENB",
+          "type": "enable",
+          "voltage_max": 7.0,
+          "capabilities": [
+            "pwm"
+          ]
+        },
+        {
+          "name": "OUT1",
+          "type": "motor_out",
+          "voltage_max": 35.0,
+          "max_current_ma": 2000
+        },
+        {
+          "name": "OUT2",
+          "type": "motor_out",
+          "voltage_max": 35.0,
+          "max_current_ma": 2000
+        },
+        {
+          "name": "OUT3",
+          "type": "motor_out",
+          "voltage_max": 35.0,
+          "max_current_ma": 2000
+        },
+        {
+          "name": "OUT4",
+          "type": "motor_out",
+          "voltage_max": 35.0,
+          "max_current_ma": 2000
+        }
+      ]
+    },
+    {
+      "library_id": "tb6612fng_driver",
+      "name": "TB6612FNG Dual Motor Driver Carrier",
+      "category": "motor_driver",
+      "manufacturer": "Toshiba",
+      "operating_voltage_min": 4.5,
+      "operating_voltage_max": 13.5,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 2,
+      "max_current_ma": 1200,
+      "max_output_current_ma": 1200,
+      "price_inr": 249,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.pololu.com/file/0J86/TB6612FNG.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 20.3,
+        "w": 20.3,
+        "h": 5.0
+      },
+      "mass_g": 2,
+      "safety_tags": [],
+      "notes": "More efficient MOSFET H-bridge than L298N. 1.2A continuous per channel (3.2A peak). Supports 2.7\u20135.5V logic.",
+      "pins": [
+        {
+          "name": "VM",
+          "type": "power_in",
+          "voltage_nominal": 7.4,
+          "voltage_max": 13.5,
+          "max_current_ma": 2400
+        },
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 3.3,
+          "voltage_max": 5.5,
+          "max_current_ma": 20
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "PWMA",
+          "type": "enable",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "pwm"
+          ]
+        },
+        {
+          "name": "AIN1",
+          "type": "digital_in",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "AIN2",
+          "type": "digital_in",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "PWMB",
+          "type": "enable",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "pwm"
+          ]
+        },
+        {
+          "name": "BIN1",
+          "type": "digital_in",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "BIN2",
+          "type": "digital_in",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "STBY",
+          "type": "digital_in",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "AO1",
+          "type": "motor_out",
+          "voltage_max": 13.5,
+          "max_current_ma": 1200
+        },
+        {
+          "name": "AO2",
+          "type": "motor_out",
+          "voltage_max": 13.5,
+          "max_current_ma": 1200
+        },
+        {
+          "name": "BO1",
+          "type": "motor_out",
+          "voltage_max": 13.5,
+          "max_current_ma": 1200
+        },
+        {
+          "name": "BO2",
+          "type": "motor_out",
+          "voltage_max": 13.5,
+          "max_current_ma": 1200
+        }
+      ]
+    },
+    {
+      "library_id": "tt_bo_motor",
+      "name": "TT BO Dual-Shaft Gear Motor (3\u20136V, ~200 RPM)",
+      "category": "actuator",
+      "manufacturer": "Generic BO Gearbox",
+      "operating_voltage_min": 3.0,
+      "operating_voltage_max": 6.0,
+      "typical_current_ma": 220,
+      "max_current_ma": 800,
+      "price_inr": 65,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.adafruit.com/product/3777",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 70.0,
+        "w": 22.0,
+        "h": 19.0
+      },
+      "mass_g": 30,
+      "safety_tags": [
+        "sharp_moving_parts"
+      ],
+      "notes": "Inductive DC motor \u2014 NEVER connect directly to MCU GPIO pins; drive via H-bridge.",
+      "pins": [
+        {
+          "name": "POS",
+          "type": "motor_out",
+          "voltage_max": 6.0,
+          "max_current_ma": 800
+        },
+        {
+          "name": "NEG",
+          "type": "motor_out",
+          "voltage_max": 6.0,
+          "max_current_ma": 800
+        }
+      ]
+    },
+    {
+      "library_id": "sg90_servo",
+      "name": "SG90 9g Micro Servo",
+      "category": "actuator",
+      "manufacturer": "TowerPro",
+      "operating_voltage_min": 4.8,
+      "operating_voltage_max": 6.0,
+      "logic_voltage": 5.0,
+      "typical_current_ma": 220,
+      "max_current_ma": 650,
+      "price_inr": 110,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.towerpro.com.tw/product/sg90-7/",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 22.2,
+        "w": 11.8,
+        "h": 31.0
+      },
+      "mass_g": 9,
+      "safety_tags": [
+        "sharp_moving_parts"
+      ],
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 5.0,
+          "voltage_max": 6.0,
+          "max_current_ma": 650
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "SIG",
+          "type": "pwm",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "pwm"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "hcsr04_ultrasonic",
+      "name": "HC-SR04 Ultrasonic Distance Sensor",
+      "category": "sensor",
+      "manufacturer": "ElecFreaks / Generic",
+      "operating_voltage_min": 5.0,
+      "operating_voltage_max": 5.0,
+      "logic_voltage": 5.0,
+      "typical_current_ma": 15,
+      "max_current_ma": 20,
+      "price_inr": 79,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 45.0,
+        "w": 20.0,
+        "h": 15.0
+      },
+      "mass_g": 9,
+      "safety_tags": [],
+      "notes": "ECHO outputs 5V pulse! MUST use a voltage divider (e.g. 10k/20k ohm) or level shifter when connecting to 3.3V MCUs like ESP32.",
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 5.0,
+          "voltage_max": 5.5,
+          "max_current_ma": 20
+        },
+        {
+          "name": "TRIG",
+          "type": "digital_in",
+          "voltage_max": 5.0,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "ECHO",
+          "type": "digital_out",
+          "voltage_nominal": 5.0,
+          "voltage_max": 5.0,
+          "max_current_ma": 5,
+          "notes": "5V logic output \u2014 requires divider for 3.3V MCU!"
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        }
+      ]
+    },
+    {
+      "library_id": "vl53l0x_tof",
+      "name": "VL53L0X Time-of-Flight Laser Distance Sensor (I2C)",
+      "category": "sensor",
+      "manufacturer": "STMicroelectronics",
+      "operating_voltage_min": 2.8,
+      "operating_voltage_max": 5.0,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 19,
+      "max_current_ma": 40,
+      "price_inr": 265,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.st.com/resource/en/datasheet/vl53l0x.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 13.0,
+        "w": 18.0,
+        "h": 3.0
+      },
+      "mass_g": 2,
+      "safety_tags": [],
+      "notes": "Class 1 eye-safe IR laser (940nm). Default I2C address 0x29.",
+      "pins": [
+        {
+          "name": "VIN",
+          "type": "power_in",
+          "voltage_nominal": 3.3,
+          "voltage_max": 5.0
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "SDA",
+          "type": "i2c_sda",
+          "voltage_max": 3.6,
+          "i2c_addr": "0x29",
+          "capabilities": [
+            "i2c_sda"
+          ]
+        },
+        {
+          "name": "SCL",
+          "type": "i2c_scl",
+          "voltage_max": 3.6,
+          "i2c_addr": "0x29",
+          "capabilities": [
+            "i2c_scl"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "mpu6050_imu",
+      "name": "MPU-6050 6-Axis Accelerometer + Gyroscope (GY-521)",
+      "category": "sensor",
+      "manufacturer": "TDK InvenSense",
+      "operating_voltage_min": 3.0,
+      "operating_voltage_max": 5.0,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 4,
+      "max_current_ma": 5,
+      "price_inr": 149,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 20.5,
+        "w": 15.8,
+        "h": 3.0
+      },
+      "mass_g": 2,
+      "safety_tags": [],
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 3.3,
+          "voltage_max": 5.0
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "SDA",
+          "type": "i2c_sda",
+          "voltage_max": 3.6,
+          "i2c_addr": "0x68",
+          "capabilities": [
+            "i2c_sda"
+          ]
+        },
+        {
+          "name": "SCL",
+          "type": "i2c_scl",
+          "voltage_max": 3.6,
+          "i2c_addr": "0x68",
+          "capabilities": [
+            "i2c_scl"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "ir_obstacle_sensor",
+      "name": "IR Obstacle Avoidance Sensor Module (LM393)",
+      "category": "sensor",
+      "manufacturer": "Generic",
+      "operating_voltage_min": 3.3,
+      "operating_voltage_max": 5.0,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 20,
+      "max_current_ma": 35,
+      "price_inr": 45,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/lm393.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 32.0,
+        "w": 14.0,
+        "h": 11.0
+      },
+      "mass_g": 4,
+      "safety_tags": [],
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 3.3,
+          "voltage_max": 5.0
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "OUT",
+          "type": "digital_out",
+          "voltage_max": 5.0,
+          "capabilities": [
+            "gpio"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "dht22_sensor",
+      "name": "DHT22 / AM2302 Temp & Humidity Sensor",
+      "category": "sensor",
+      "manufacturer": "Aosong",
+      "operating_voltage_min": 3.3,
+      "operating_voltage_max": 5.5,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 1.5,
+      "max_current_ma": 2.5,
+      "price_inr": 210,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 25.0,
+        "w": 15.1,
+        "h": 7.7
+      },
+      "mass_g": 3,
+      "safety_tags": [],
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 3.3,
+          "voltage_max": 5.5
+        },
+        {
+          "name": "DATA",
+          "type": "digital_io",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        }
+      ]
+    },
+    {
+      "library_id": "voltage_divider_5v_3v3",
+      "name": "10k\u03a9 / 20k\u03a9 Voltage Divider (5V \u2192 3.3V Level Shift)",
+      "category": "passive",
+      "manufacturer": "Generic 1/4W Carbon Film",
+      "operating_voltage_min": 0.0,
+      "operating_voltage_max": 5.5,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 0.2,
+      "max_current_ma": 1.0,
+      "price_inr": 10,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.vishay.com/docs/28705/mf0207.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 12.0,
+        "w": 5.0,
+        "h": 4.0
+      },
+      "mass_g": 1,
+      "safety_tags": [],
+      "notes": "Two resistors (R1=10k\u03a9 series from 5V signal, R2=20k\u03a9 from tap to GND) produce 3.33V out for 5V in.",
+      "pins": [
+        {
+          "name": "IN_5V",
+          "type": "digital_in",
+          "voltage_max": 5.5
+        },
+        {
+          "name": "OUT_3V3",
+          "type": "digital_out",
+          "voltage_nominal": 3.3,
+          "voltage_max": 3.6
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        }
+      ]
+    },
+    {
+      "library_id": "oled_ssd1306_096",
+      "name": "0.96\" OLED Display (128\u00d764, SSD1306 I2C)",
+      "category": "display",
+      "manufacturer": "Solomon Systech",
+      "operating_voltage_min": 3.3,
+      "operating_voltage_max": 5.0,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 20,
+      "max_current_ma": 30,
+      "price_inr": 235,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 27.3,
+        "w": 27.8,
+        "h": 4.3
+      },
+      "mass_g": 5,
+      "safety_tags": [],
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 3.3,
+          "voltage_max": 5.0
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "SCL",
+          "type": "i2c_scl",
+          "voltage_max": 5.0,
+          "i2c_addr": "0x3C",
+          "capabilities": [
+            "i2c_scl"
+          ]
+        },
+        {
+          "name": "SDA",
+          "type": "i2c_sda",
+          "voltage_max": 5.0,
+          "i2c_addr": "0x3C",
+          "capabilities": [
+            "i2c_sda"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "ws2812b_led_ring",
+      "name": "WS2812B Addressable RGB LED Ring (12 LEDs)",
+      "category": "indicator",
+      "manufacturer": "Worldsemi",
+      "operating_voltage_min": 4.5,
+      "operating_voltage_max": 5.3,
+      "logic_voltage": 5.0,
+      "typical_current_ma": 240,
+      "max_current_ma": 720,
+      "price_inr": 190,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 37.0,
+        "w": 37.0,
+        "h": 4.0
+      },
+      "mass_g": 5,
+      "safety_tags": [],
+      "notes": "Up to 60mA per LED at full white brightness (720mA for 12 LEDs). Limit brightness in firmware if USB-powered.",
+      "pins": [
+        {
+          "name": "5V",
+          "type": "power_in",
+          "voltage_nominal": 5.0,
+          "voltage_max": 5.3,
+          "max_current_ma": 720
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "DIN",
+          "type": "digital_in",
+          "voltage_max": 5.3,
+          "capabilities": [
+            "gpio"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "active_buzzer_5v",
+      "name": "5V Active Piezo Buzzer Module",
+      "category": "indicator",
+      "manufacturer": "Generic",
+      "operating_voltage_min": 3.3,
+      "operating_voltage_max": 5.0,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 25,
+      "max_current_ma": 30,
+      "price_inr": 35,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.murata.com/en-global/products/sound/buzzer",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 32.0,
+        "w": 13.0,
+        "h": 11.0
+      },
+      "mass_g": 3,
+      "safety_tags": [],
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 5.0,
+          "voltage_max": 5.5
+        },
+        {
+          "name": "IO",
+          "type": "digital_in",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        }
+      ]
+    },
+    {
+      "library_id": "liion_18650_2s_pack",
+      "name": "2S 18650 Li-ion Battery Pack (7.4V, 2000mAh) with BMS",
+      "category": "power",
+      "manufacturer": "Generic Protected Pack",
+      "operating_voltage_min": 6.0,
+      "operating_voltage_max": 8.4,
+      "typical_current_ma": 500,
+      "max_current_ma": 4000,
+      "max_output_current_ma": 4000,
+      "capacity_mah": 2000,
+      "price_inr": 499,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.ti.com/lit/an/slva705/slva705.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 70.0,
+        "w": 38.0,
+        "h": 20.0
+      },
+      "mass_g": 95,
+      "safety_tags": [
+        "lithium_battery",
+        "high_current"
+      ],
+      "notes": "MUST use a dedicated 2S Li-ion charger & BMS. Never short, puncture, or charge unattended.",
+      "pins": [
+        {
+          "name": "BAT_POS",
+          "type": "power_out",
+          "voltage_nominal": 7.4,
+          "voltage_max": 8.4,
+          "max_current_ma": 4000
+        },
+        {
+          "name": "BAT_NEG",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        }
+      ]
+    },
+    {
+      "library_id": "aa_4x_battery_holder",
+      "name": "4\u00d7AA Battery Holder (6V Alkaline / 4.8V NiMH)",
+      "category": "power",
+      "manufacturer": "Generic",
+      "operating_voltage_min": 4.8,
+      "operating_voltage_max": 6.4,
+      "typical_current_ma": 400,
+      "max_current_ma": 1500,
+      "max_output_current_ma": 1500,
+      "capacity_mah": 2000,
+      "price_inr": 45,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://data.energizer.com/pdfs/e91.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 58.0,
+        "w": 62.0,
+        "h": 16.0
+      },
+      "mass_g": 120,
+      "safety_tags": [],
+      "notes": "Safer beginner alternative to Li-ion; cells sold separately (~\u20b980\u2013120 for 4\u00d7AA alkaline).",
+      "pins": [
+        {
+          "name": "POS",
+          "type": "power_out",
+          "voltage_nominal": 6.0,
+          "voltage_max": 6.4,
+          "max_current_ma": 1500
+        },
+        {
+          "name": "NEG",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        }
+      ]
+    },
+    {
+      "library_id": "lm2596_buck",
+      "name": "LM2596 Adjustable DC-DC Buck Converter Module",
+      "category": "power",
+      "manufacturer": "Texas Instruments (chip)",
+      "operating_voltage_min": 4.5,
+      "operating_voltage_max": 40.0,
+      "typical_current_ma": 10,
+      "max_current_ma": 2000,
+      "max_output_current_ma": 2000,
+      "price_inr": 95,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/lm2596.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 43.0,
+        "w": 21.0,
+        "h": 14.0
+      },
+      "mass_g": 11,
+      "safety_tags": [],
+      "notes": "ALWAYS dial and verify output voltage with a multimeter BEFORE connecting MCU or sensors. Practical continuous limit ~2A without extra heatsink.",
+      "pins": [
+        {
+          "name": "IN_POS",
+          "type": "power_in",
+          "voltage_nominal": 7.4,
+          "voltage_max": 40.0
+        },
+        {
+          "name": "IN_NEG",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "OUT_POS",
+          "type": "power_out",
+          "voltage_nominal": 5.0,
+          "voltage_max": 5.2,
+          "max_current_ma": 2000
+        },
+        {
+          "name": "OUT_NEG",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        }
+      ]
+    },
+    {
+      "library_id": "usb_powerbank_5v",
+      "name": "5V / 2A USB Power Bank (Enclosure / Module)",
+      "category": "power",
+      "manufacturer": "Generic",
+      "operating_voltage_min": 4.9,
+      "operating_voltage_max": 5.2,
+      "typical_current_ma": 300,
+      "max_current_ma": 2000,
+      "max_output_current_ma": 2000,
+      "capacity_mah": 5000,
+      "price_inr": 599,
+      "price_source": "Indian retail estimate",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.usb.org/documents",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 95.0,
+        "w": 62.0,
+        "h": 14.0
+      },
+      "mass_g": 120,
+      "safety_tags": [
+        "lithium_battery"
+      ],
+      "notes": "Protected enclosed lithium pack \u2014 convenient for wearable/LED logic rails.",
+      "pins": [
+        {
+          "name": "5V",
+          "type": "power_out",
+          "voltage_nominal": 5.0,
+          "voltage_max": 5.2,
+          "max_current_ma": 2000
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        }
+      ]
+    },
+    {
+      "library_id": "spst_rocker_switch",
+      "name": "SPST Mini Rocker Power Switch (6A/250V rated)",
+      "category": "protection",
+      "manufacturer": "Generic",
+      "operating_voltage_min": 0.0,
+      "operating_voltage_max": 24.0,
+      "typical_current_ma": 0,
+      "max_current_ma": 3000,
+      "price_inr": 15,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.ckswitches.com/media/1428/rk.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 21.0,
+        "w": 15.0,
+        "h": 18.0
+      },
+      "mass_g": 4,
+      "safety_tags": [],
+      "notes": "Use as low-voltage DC battery cutoff only in beginner projects.",
+      "pins": [
+        {
+          "name": "IN",
+          "type": "power_in",
+          "voltage_max": 24.0,
+          "max_current_ma": 3000
+        },
+        {
+          "name": "OUT",
+          "type": "power_out",
+          "voltage_max": 24.0,
+          "max_current_ma": 3000
+        }
+      ]
+    },
+    {
+      "library_id": "hc05_bluetooth",
+      "name": "HC-05 Classic Bluetooth UART Module",
+      "category": "wireless",
+      "manufacturer": "Guangzhou HC Info Tech",
+      "operating_voltage_min": 3.6,
+      "operating_voltage_max": 6.0,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 35,
+      "max_current_ma": 50,
+      "price_inr": 260,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://components101.com/sites/default/files/component_datasheet/HC-05%20Datasheet.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 43.0,
+        "w": 15.0,
+        "h": 6.0
+      },
+      "mass_g": 4,
+      "safety_tags": [],
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 5.0,
+          "voltage_max": 6.0
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "TXD",
+          "type": "uart_tx",
+          "voltage_nominal": 3.3,
+          "voltage_max": 3.3,
+          "capabilities": [
+            "uart_tx"
+          ]
+        },
+        {
+          "name": "RXD",
+          "type": "uart_rx",
+          "voltage_max": 3.3,
+          "capabilities": [
+            "uart_rx"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "chassis_2wd_acrylic",
+      "name": "2WD Smart Robot Car Acrylic Chassis Kit (with 2 wheels + caster)",
+      "category": "mechanical",
+      "manufacturer": "Generic Education Kit",
+      "operating_voltage_min": 0.0,
+      "operating_voltage_max": 0.0,
+      "typical_current_ma": 0,
+      "max_current_ma": 0,
+      "price_inr": 240,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://robu.in/product/2wd-smart-robot-car-chassis-kit-yellow/",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 200.0,
+        "w": 135.0,
+        "h": 45.0
+      },
+      "mass_g": 165,
+      "safety_tags": [],
+      "notes": "Includes acrylic deck, 65mm rubber wheels (\u00d72), rear swivel caster, brass standoffs, and M3 fasteners.",
+      "pins": []
+    },
+    {
+      "library_id": "breadboard_400",
+      "name": "400-Point Solderless Half-Size Breadboard",
+      "category": "wiring",
+      "manufacturer": "Generic",
+      "operating_voltage_min": 0.0,
+      "operating_voltage_max": 36.0,
+      "typical_current_ma": 0,
+      "max_current_ma": 1000,
+      "price_inr": 65,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.adafruit.com/product/64",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 82.0,
+        "w": 55.0,
+        "h": 9.5
+      },
+      "mass_g": 38,
+      "safety_tags": [],
+      "pins": []
+    },
+    {
+      "library_id": "jumper_wire_set",
+      "name": "Dupont Jumper Wire Set (M-M, M-F, F-F, 40 pcs)",
+      "category": "wiring",
+      "manufacturer": "Generic",
+      "operating_voltage_min": 0.0,
+      "operating_voltage_max": 24.0,
+      "typical_current_ma": 0,
+      "max_current_ma": 1000,
+      "price_inr": 85,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.adafruit.com/product/1956",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 200.0,
+        "w": 15.0,
+        "h": 5.0
+      },
+      "mass_g": 30,
+      "safety_tags": [],
+      "pins": []
+    },
+    {
+      "library_id": "dfplayer_mini",
+      "name": "DFPlayer Mini MP3 Audio Module",
+      "category": "indicator",
+      "manufacturer": "DFRobot",
+      "operating_voltage_min": 3.2,
+      "operating_voltage_max": 5.0,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 20,
+      "max_current_ma": 200,
+      "price_inr": 170,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://wiki.dfrobot.com/DFPlayer_Mini_SKU_DFR0299",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 20.0,
+        "w": 20.0,
+        "h": 11.0
+      },
+      "mass_g": 4,
+      "safety_tags": [],
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 5.0,
+          "voltage_max": 5.0
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "TX",
+          "type": "uart_tx",
+          "voltage_nominal": 3.3,
+          "voltage_max": 3.3,
+          "capabilities": [
+            "uart_tx"
+          ]
+        },
+        {
+          "name": "RX",
+          "type": "uart_rx",
+          "voltage_max": 3.3,
+          "capabilities": [
+            "uart_rx"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "mg996r_servo",
+      "name": "MG996R High-Torque Metal Gear Servo",
+      "category": "actuator",
+      "manufacturer": "TowerPro",
+      "operating_voltage_min": 4.8,
+      "operating_voltage_max": 7.2,
+      "logic_voltage": 5.0,
+      "typical_current_ma": 500,
+      "max_current_ma": 2500,
+      "price_inr": 345,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.towerpro.com.tw/product/mg996r/",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 40.7,
+        "w": 19.7,
+        "h": 42.9
+      },
+      "mass_g": 55,
+      "safety_tags": [
+        "high_current",
+        "sharp_moving_parts"
+      ],
+      "notes": "Stall current ~2.5A at 6V \u2014 use dedicated external 5-6V BEC/buck, never MCU 5V pin.",
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 6.0,
+          "voltage_max": 7.2,
+          "max_current_ma": 2500
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "SIG",
+          "type": "pwm",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "pwm"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "pca9685_servo_driver",
+      "name": "PCA9685 16-Channel 12-bit PWM Servo Driver (I2C)",
+      "category": "motor_driver",
+      "manufacturer": "NXP",
+      "operating_voltage_min": 2.3,
+      "operating_voltage_max": 5.5,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 10,
+      "max_current_ma": 50,
+      "price_inr": 299,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.nxp.com/docs/en/data-sheet/PCA9685.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 62.5,
+        "w": 25.4,
+        "h": 10.0
+      },
+      "mass_g": 12,
+      "safety_tags": [
+        "high_current"
+      ],
+      "notes": "Default I2C address 0x40. Separate V+ terminal feeds servo rail (5-6V).",
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 3.3,
+          "voltage_max": 5.5
+        },
+        {
+          "name": "V_PLUS",
+          "type": "power_in",
+          "voltage_nominal": 5.0,
+          "voltage_max": 6.0,
+          "max_current_ma": 6000
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "SDA",
+          "type": "i2c_sda",
+          "voltage_max": 5.5,
+          "i2c_addr": "0x40",
+          "capabilities": [
+            "i2c_sda"
+          ]
+        },
+        {
+          "name": "SCL",
+          "type": "i2c_scl",
+          "voltage_max": 5.5,
+          "i2c_addr": "0x40",
+          "capabilities": [
+            "i2c_scl"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "robot_arm_6dof_brackets",
+      "name": "6-DOF Aluminum Robot Arm Bracket & Gripper Kit",
+      "category": "mechanical",
+      "manufacturer": "Generic CNC Kit",
+      "operating_voltage_min": 0.0,
+      "operating_voltage_max": 0.0,
+      "typical_current_ma": 0,
+      "max_current_ma": 0,
+      "price_inr": 1950,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://robu.in/",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 300.0,
+        "w": 180.0,
+        "h": 380.0
+      },
+      "mass_g": 460,
+      "safety_tags": [
+        "sharp_moving_parts"
+      ],
+      "notes": "Mechanical servo brackets, bearings, base turntable, and parallel gripper claw (servos separate).",
+      "pins": []
+    },
+    {
+      "library_id": "f450_quad_frame",
+      "name": "F450 450mm Quadcopter X-Frame Kit (with PDB & skids)",
+      "category": "mechanical",
+      "manufacturer": "Generic UAV Kit",
+      "operating_voltage_min": 0.0,
+      "operating_voltage_max": 0.0,
+      "typical_current_ma": 0,
+      "max_current_ma": 0,
+      "price_inr": 899,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://robu.in/",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 450.0,
+        "w": 450.0,
+        "h": 120.0
+      },
+      "mass_g": 280,
+      "safety_tags": [
+        "flying"
+      ],
+      "pins": []
+    },
+    {
+      "library_id": "bldc_2212_920kv_motor",
+      "name": "2212 920KV Brushless Outrunner Motor (UAV)",
+      "category": "actuator",
+      "manufacturer": "Generic DJI-style",
+      "operating_voltage_min": 7.4,
+      "operating_voltage_max": 14.8,
+      "typical_current_ma": 4000,
+      "max_current_ma": 12000,
+      "price_inr": 599,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://robu.in/",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 28.0,
+        "w": 28.0,
+        "h": 24.0
+      },
+      "mass_g": 52,
+      "safety_tags": [
+        "flying",
+        "high_current",
+        "sharp_moving_parts"
+      ],
+      "pins": [
+        {
+          "name": "PH_A",
+          "type": "motor_out",
+          "voltage_max": 16.8,
+          "max_current_ma": 12000
+        },
+        {
+          "name": "PH_B",
+          "type": "motor_out",
+          "voltage_max": 16.8,
+          "max_current_ma": 12000
+        },
+        {
+          "name": "PH_C",
+          "type": "motor_out",
+          "voltage_max": 16.8,
+          "max_current_ma": 12000
+        }
+      ]
+    },
+    {
+      "library_id": "esc_30a_blheli",
+      "name": "30A Brushless ESC (2-4S, BLHeli/SimonK)",
+      "category": "motor_driver",
+      "manufacturer": "Generic",
+      "operating_voltage_min": 7.4,
+      "operating_voltage_max": 16.8,
+      "logic_voltage": 5.0,
+      "typical_current_ma": 5000,
+      "max_current_ma": 30000,
+      "max_output_current_ma": 30000,
+      "price_inr": 520,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://robu.in/",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 45.0,
+        "w": 24.0,
+        "h": 11.0
+      },
+      "mass_g": 26,
+      "safety_tags": [
+        "flying",
+        "high_current"
+      ],
+      "pins": [
+        {
+          "name": "VBAT",
+          "type": "power_in",
+          "voltage_nominal": 11.1,
+          "voltage_max": 16.8,
+          "max_current_ma": 30000
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "SIG",
+          "type": "pwm",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "pwm"
+          ]
+        },
+        {
+          "name": "BEC_5V",
+          "type": "power_out",
+          "voltage_nominal": 5.0,
+          "voltage_max": 5.2,
+          "max_current_ma": 2000
+        }
+      ]
+    },
+    {
+      "library_id": "prop_1045_pair",
+      "name": "1045 (10x4.5 in) CW+CCW Propeller Pair",
+      "category": "mechanical",
+      "manufacturer": "Generic UAV",
+      "operating_voltage_min": 0.0,
+      "operating_voltage_max": 0.0,
+      "typical_current_ma": 0,
+      "max_current_ma": 0,
+      "price_inr": 190,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://robu.in/",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 254.0,
+        "w": 28.0,
+        "h": 12.0
+      },
+      "mass_g": 24,
+      "safety_tags": [
+        "flying",
+        "sharp_moving_parts"
+      ],
+      "pins": []
+    },
+    {
+      "library_id": "pixhawk_248_fc",
+      "name": "Pixhawk 2.4.8 Flight Controller (ArduPilot/PX4)",
+      "category": "mcu",
+      "manufacturer": "Open Hardware / Holybro-class",
+      "operating_voltage_min": 4.8,
+      "operating_voltage_max": 5.5,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 280,
+      "max_current_ma": 500,
+      "price_inr": 4200,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://ardupilot.org/copter/docs/common-pixhawk-overview.html",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 81.5,
+        "w": 50.0,
+        "h": 15.5
+      },
+      "mass_g": 38,
+      "safety_tags": [
+        "flying"
+      ],
+      "pins": [
+        {
+          "name": "POWER_5V",
+          "type": "power_in",
+          "voltage_nominal": 5.0,
+          "voltage_max": 5.5
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "I2C_SDA",
+          "type": "i2c_sda",
+          "voltage_max": 3.6,
+          "capabilities": [
+            "i2c_sda"
+          ]
+        },
+        {
+          "name": "I2C_SCL",
+          "type": "i2c_scl",
+          "voltage_max": 3.6,
+          "capabilities": [
+            "i2c_scl"
+          ]
+        },
+        {
+          "name": "GPS_TX",
+          "type": "uart_tx",
+          "voltage_max": 3.3,
+          "capabilities": [
+            "uart_tx"
+          ]
+        },
+        {
+          "name": "GPS_RX",
+          "type": "uart_rx",
+          "voltage_max": 3.3,
+          "capabilities": [
+            "uart_rx"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "gps_m8n_module",
+      "name": "u-blox M8N GPS + Compass Module with Mast",
+      "category": "sensor",
+      "manufacturer": "u-blox",
+      "operating_voltage_min": 3.3,
+      "operating_voltage_max": 5.5,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 45,
+      "max_current_ma": 70,
+      "price_inr": 1399,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.u-blox.com/en/product/neo-m8-series",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 54.0,
+        "w": 54.0,
+        "h": 15.0
+      },
+      "mass_g": 30,
+      "safety_tags": [],
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 5.0,
+          "voltage_max": 5.5
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "TX",
+          "type": "uart_tx",
+          "voltage_max": 3.3,
+          "capabilities": [
+            "uart_tx"
+          ]
+        },
+        {
+          "name": "RX",
+          "type": "uart_rx",
+          "voltage_max": 3.3,
+          "capabilities": [
+            "uart_rx"
+          ]
+        },
+        {
+          "name": "SDA",
+          "type": "i2c_sda",
+          "voltage_max": 3.6,
+          "i2c_addr": "0x1E",
+          "capabilities": [
+            "i2c_sda"
+          ]
+        },
+        {
+          "name": "SCL",
+          "type": "i2c_scl",
+          "voltage_max": 3.6,
+          "i2c_addr": "0x1E",
+          "capabilities": [
+            "i2c_scl"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "lipo_3s_2200_xt60",
+      "name": "3S 11.1V 2200mAh 30C LiPo Battery (XT60)",
+      "category": "power",
+      "manufacturer": "Generic UAV Pack",
+      "operating_voltage_min": 10.5,
+      "operating_voltage_max": 12.6,
+      "typical_current_ma": 12000,
+      "max_current_ma": 60000,
+      "max_output_current_ma": 60000,
+      "capacity_mah": 2200,
+      "price_inr": 1850,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.ti.com/lit/an/slva705/slva705.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 105.0,
+        "w": 34.0,
+        "h": 24.0
+      },
+      "mass_g": 185,
+      "safety_tags": [
+        "lithium_battery",
+        "high_current"
+      ],
+      "pins": [
+        {
+          "name": "POS",
+          "type": "power_out",
+          "voltage_nominal": 11.1,
+          "voltage_max": 12.6,
+          "max_current_ma": 60000
+        },
+        {
+          "name": "NEG",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        }
+      ]
+    },
+    {
+      "library_id": "solar_panel_6v_2w",
+      "name": "6V 2W Polycrystalline Mini Solar Panel",
+      "category": "power",
+      "manufacturer": "Generic",
+      "operating_voltage_min": 0.0,
+      "operating_voltage_max": 6.8,
+      "typical_current_ma": 250,
+      "max_current_ma": 350,
+      "max_output_current_ma": 350,
+      "price_inr": 210,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://robu.in/",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 135.0,
+        "w": 110.0,
+        "h": 3.0
+      },
+      "mass_g": 75,
+      "safety_tags": [],
+      "pins": [
+        {
+          "name": "POS",
+          "type": "power_out",
+          "voltage_nominal": 6.0,
+          "voltage_max": 6.8,
+          "max_current_ma": 350
+        },
+        {
+          "name": "NEG",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        }
+      ]
+    },
+    {
+      "library_id": "tp4056_charger",
+      "name": "TP4056 1A Li-ion Charger + Protection Module (USB-C)",
+      "category": "protection",
+      "manufacturer": "NanJing Top Power",
+      "operating_voltage_min": 4.5,
+      "operating_voltage_max": 6.5,
+      "typical_current_ma": 100,
+      "max_current_ma": 1000,
+      "max_output_current_ma": 1000,
+      "price_inr": 39,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://dlnmh9ip6v2uc.cloudfront.net/datasheets/Prototyping/TP4056.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 26.0,
+        "w": 17.0,
+        "h": 5.0
+      },
+      "mass_g": 3,
+      "safety_tags": [
+        "lithium_battery"
+      ],
+      "pins": [
+        {
+          "name": "IN_POS",
+          "type": "power_in",
+          "voltage_nominal": 5.0,
+          "voltage_max": 6.5
+        },
+        {
+          "name": "IN_NEG",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "OUT_POS",
+          "type": "power_out",
+          "voltage_nominal": 4.2,
+          "voltage_max": 4.2,
+          "max_current_ma": 1000
+        },
+        {
+          "name": "OUT_NEG",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        }
+      ]
+    },
+    {
+      "library_id": "lora_sx1278_ra02",
+      "name": "SX1278 Ra-02 433MHz LoRa Transceiver (SPI)",
+      "category": "wireless",
+      "manufacturer": "Semtech / Ai-Thinker",
+      "operating_voltage_min": 1.8,
+      "operating_voltage_max": 3.7,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 12,
+      "max_current_ma": 120,
+      "price_inr": 399,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.semtech.com/products/wireless-rf/lora-connect/sx1278",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 17.0,
+        "w": 16.0,
+        "h": 3.2
+      },
+      "mass_g": 3,
+      "safety_tags": [],
+      "notes": "3.3V STRICT \u2014 never connect 5V VCC or 5V SPI logic.",
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 3.3,
+          "voltage_max": 3.7
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "SCK",
+          "type": "spi",
+          "voltage_max": 3.6,
+          "capabilities": [
+            "spi"
+          ]
+        },
+        {
+          "name": "MISO",
+          "type": "spi",
+          "voltage_max": 3.6,
+          "capabilities": [
+            "spi"
+          ]
+        },
+        {
+          "name": "MOSI",
+          "type": "spi",
+          "voltage_max": 3.6,
+          "capabilities": [
+            "spi"
+          ]
+        },
+        {
+          "name": "NSS",
+          "type": "digital_in",
+          "voltage_max": 3.6,
+          "capabilities": [
+            "gpio"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "neo6m_gps",
+      "name": "GY-NEO6MV2 u-blox NEO-6M GPS Module (UART)",
+      "category": "sensor",
+      "manufacturer": "u-blox",
+      "operating_voltage_min": 3.3,
+      "operating_voltage_max": 5.0,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 45,
+      "max_current_ma": 67,
+      "price_inr": 349,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://content.u-blox.com/sites/default/files/products/documents/NEO-6_DataSheet_%28GPS.G6-HW-09005%29.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 36.0,
+        "w": 24.0,
+        "h": 6.0
+      },
+      "mass_g": 18,
+      "safety_tags": [],
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 3.3,
+          "voltage_max": 5.0
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "TX",
+          "type": "uart_tx",
+          "voltage_max": 3.3,
+          "capabilities": [
+            "uart_tx"
+          ]
+        },
+        {
+          "name": "RX",
+          "type": "uart_rx",
+          "voltage_max": 3.3,
+          "capabilities": [
+            "uart_rx"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "bme280_sensor",
+      "name": "BME280 Pressure / Temp / Humidity Sensor (I2C)",
+      "category": "sensor",
+      "manufacturer": "Bosch Sensortec",
+      "operating_voltage_min": 1.8,
+      "operating_voltage_max": 3.6,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 1,
+      "max_current_ma": 2,
+      "price_inr": 275,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 15.0,
+        "w": 12.0,
+        "h": 3.0
+      },
+      "mass_g": 2,
+      "safety_tags": [],
+      "notes": "Default I2C addr 0x76.",
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 3.3,
+          "voltage_max": 3.6
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "SDA",
+          "type": "i2c_sda",
+          "voltage_max": 3.6,
+          "i2c_addr": "0x76",
+          "capabilities": [
+            "i2c_sda"
+          ]
+        },
+        {
+          "name": "SCL",
+          "type": "i2c_scl",
+          "voltage_max": 3.6,
+          "i2c_addr": "0x76",
+          "capabilities": [
+            "i2c_scl"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "soil_moisture_sensor",
+      "name": "Capacitive Soil Moisture Sensor v1.2 (Analog)",
+      "category": "sensor",
+      "manufacturer": "Generic",
+      "operating_voltage_min": 3.3,
+      "operating_voltage_max": 5.5,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 5,
+      "max_current_ma": 10,
+      "price_inr": 95,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://wiki.dfrobot.com/Capacitive_Soil_Moisture_Sensor_SKU_SEN0193",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 98.0,
+        "w": 23.0,
+        "h": 6.0
+      },
+      "mass_g": 8,
+      "safety_tags": [],
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 3.3,
+          "voltage_max": 5.5
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "AOUT",
+          "type": "digital_out",
+          "voltage_max": 3.3,
+          "capabilities": [
+            "adc"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "relay_5v_1ch",
+      "name": "5V Single-Channel Optocoupled Relay Module (10A)",
+      "category": "protection",
+      "manufacturer": "Songle",
+      "operating_voltage_min": 4.8,
+      "operating_voltage_max": 5.5,
+      "logic_voltage": 5.0,
+      "typical_current_ma": 70,
+      "max_current_ma": 90,
+      "price_inr": 69,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.circuitbasics.com/setting-up-a-5v-relay-on-the-arduino/",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 50.0,
+        "w": 26.0,
+        "h": 18.5
+      },
+      "mass_g": 18,
+      "safety_tags": [
+        "high_current"
+      ],
+      "notes": "If switching AC mains loads, treat as MAINS VOLTAGE hazard inside insulated enclosure.",
+      "pins": [
+        {
+          "name": "VCC",
+          "type": "power_in",
+          "voltage_nominal": 5.0,
+          "voltage_max": 5.5
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "IN",
+          "type": "digital_in",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "gpio"
+          ]
+        }
+      ]
+    },
+    {
+      "library_id": "water_pump_5v",
+      "name": "5V Mini Submersible DC Water Pump",
+      "category": "actuator",
+      "manufacturer": "Generic",
+      "operating_voltage_min": 3.0,
+      "operating_voltage_max": 6.0,
+      "typical_current_ma": 180,
+      "max_current_ma": 400,
+      "price_inr": 120,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://robu.in/",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 45.0,
+        "w": 24.0,
+        "h": 33.0
+      },
+      "mass_g": 28,
+      "safety_tags": [
+        "sharp_moving_parts"
+      ],
+      "notes": "Inductive DC motor \u2014 drive via relay/MOSFET + flyback diode, never direct MCU pin.",
+      "pins": [
+        {
+          "name": "POS",
+          "type": "motor_out",
+          "voltage_max": 6.0,
+          "max_current_ma": 400
+        },
+        {
+          "name": "NEG",
+          "type": "motor_out",
+          "voltage_max": 6.0,
+          "max_current_ma": 400
+        }
+      ]
+    },
+    {
+      "library_id": "nema17_stepper",
+      "name": "NEMA 17 Bipolar Stepper Motor (1.7A, 4.2kg-cm)",
+      "category": "actuator",
+      "manufacturer": "Generic 42HS",
+      "operating_voltage_min": 12.0,
+      "operating_voltage_max": 24.0,
+      "typical_current_ma": 1000,
+      "max_current_ma": 1700,
+      "price_inr": 799,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.pololu.com/product/1200",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 42.0,
+        "w": 42.0,
+        "h": 40.0
+      },
+      "mass_g": 280,
+      "safety_tags": [
+        "high_current",
+        "sharp_moving_parts"
+      ],
+      "pins": [
+        {
+          "name": "COIL_A1",
+          "type": "motor_out",
+          "voltage_max": 24.0,
+          "max_current_ma": 1700
+        },
+        {
+          "name": "COIL_A2",
+          "type": "motor_out",
+          "voltage_max": 24.0,
+          "max_current_ma": 1700
+        },
+        {
+          "name": "COIL_B1",
+          "type": "motor_out",
+          "voltage_max": 24.0,
+          "max_current_ma": 1700
+        },
+        {
+          "name": "COIL_B2",
+          "type": "motor_out",
+          "voltage_max": 24.0,
+          "max_current_ma": 1700
+        }
+      ]
+    },
+    {
+      "library_id": "a4988_driver",
+      "name": "A4988 Stepper Motor Driver Carrier (with heatsink)",
+      "category": "motor_driver",
+      "manufacturer": "Allegro / Pololu",
+      "operating_voltage_min": 8.0,
+      "operating_voltage_max": 35.0,
+      "logic_voltage": 3.3,
+      "typical_current_ma": 5,
+      "max_current_ma": 2000,
+      "max_output_current_ma": 2000,
+      "price_inr": 125,
+      "price_source": "Indian hobby retail estimate (Robu/Evelta)",
+      "price_checked_date": "2026-12-24",
+      "datasheet_url": "https://www.pololu.com/file/0J450/a4988_DMOS_microstepping_driver_with_translator.pdf",
+      "verified": true,
+      "dimensions_mm": {
+        "l": 20.3,
+        "w": 15.2,
+        "h": 11.0
+      },
+      "mass_g": 4,
+      "safety_tags": [
+        "high_current"
+      ],
+      "pins": [
+        {
+          "name": "VMOT",
+          "type": "power_in",
+          "voltage_nominal": 12.0,
+          "voltage_max": 35.0,
+          "max_current_ma": 2000
+        },
+        {
+          "name": "VDD",
+          "type": "power_in",
+          "voltage_nominal": 3.3,
+          "voltage_max": 5.5
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "voltage_nominal": 0.0,
+          "voltage_max": 0.0
+        },
+        {
+          "name": "STEP",
+          "type": "digital_in",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "gpio"
+          ]
+        },
+        {
+          "name": "DIR",
+          "type": "digital_in",
+          "voltage_max": 5.5,
+          "capabilities": [
+            "gpio"
+          ]
+        }
+      ]
+    }
+  ]
+}

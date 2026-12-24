@@ -1,0 +1,382 @@
+{
+  "$defs": {
+    "DimensionsMM": {
+      "properties": {
+        "l": {
+          "description": "Length in millimeters",
+          "exclusiveMinimum": 0,
+          "title": "L",
+          "type": "number"
+        },
+        "w": {
+          "description": "Width in millimeters",
+          "exclusiveMinimum": 0,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "description": "Height in millimeters",
+          "exclusiveMinimum": 0,
+          "title": "H",
+          "type": "number"
+        }
+      },
+      "required": [
+        "l",
+        "w",
+        "h"
+      ],
+      "title": "DimensionsMM",
+      "type": "object"
+    },
+    "PartRecord": {
+      "properties": {
+        "library_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Library Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "mcu",
+            "motor_driver",
+            "actuator",
+            "sensor",
+            "power",
+            "protection",
+            "passive",
+            "mechanical",
+            "display",
+            "wireless",
+            "indicator",
+            "wiring"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "manufacturer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manufacturer"
+        },
+        "operating_voltage_min": {
+          "minimum": 0,
+          "title": "Operating Voltage Min",
+          "type": "number"
+        },
+        "operating_voltage_max": {
+          "minimum": 0,
+          "title": "Operating Voltage Max",
+          "type": "number"
+        },
+        "logic_voltage": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Logic I/O voltage level if applicable",
+          "title": "Logic Voltage"
+        },
+        "typical_current_ma": {
+          "minimum": 0,
+          "title": "Typical Current Ma",
+          "type": "number"
+        },
+        "max_current_ma": {
+          "minimum": 0,
+          "title": "Max Current Ma",
+          "type": "number"
+        },
+        "max_output_current_ma": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For regulators/batteries/sources",
+          "title": "Max Output Current Ma"
+        },
+        "capacity_mah": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For batteries/power banks",
+          "title": "Capacity Mah"
+        },
+        "price_inr": {
+          "minimum": 0,
+          "title": "Price Inr",
+          "type": "number"
+        },
+        "price_source": {
+          "minLength": 1,
+          "title": "Price Source",
+          "type": "string"
+        },
+        "price_checked_date": {
+          "description": "YYYY-MM-DD",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Price Checked Date",
+          "type": "string"
+        },
+        "datasheet_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Datasheet Url",
+          "type": "string"
+        },
+        "verified": {
+          "default": true,
+          "description": "True only when pinout/specs checked against datasheet",
+          "title": "Verified",
+          "type": "boolean"
+        },
+        "dimensions_mm": {
+          "$ref": "#/$defs/DimensionsMM"
+        },
+        "mass_g": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass G"
+        },
+        "safety_tags": {
+          "items": {
+            "enum": [
+              "mains_voltage",
+              "lithium_battery",
+              "laser",
+              "flying",
+              "human_carrying",
+              "high_current",
+              "sharp_moving_parts"
+            ],
+            "type": "string"
+          },
+          "title": "Safety Tags",
+          "type": "array"
+        },
+        "pins": {
+          "items": {
+            "$ref": "#/$defs/PinSpec"
+          },
+          "title": "Pins",
+          "type": "array"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "library_id",
+        "name",
+        "category",
+        "operating_voltage_min",
+        "operating_voltage_max",
+        "typical_current_ma",
+        "max_current_ma",
+        "price_inr",
+        "price_source",
+        "price_checked_date",
+        "datasheet_url",
+        "dimensions_mm"
+      ],
+      "title": "PartRecord",
+      "type": "object"
+    },
+    "PinSpec": {
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "power_in",
+            "power_out",
+            "ground",
+            "digital_io",
+            "digital_in",
+            "digital_out",
+            "analog_in",
+            "pwm",
+            "i2c_sda",
+            "i2c_scl",
+            "uart_tx",
+            "uart_rx",
+            "spi",
+            "motor_out",
+            "passive",
+            "enable"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "voltage_max": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Max safe voltage on this pin (V)",
+          "title": "Voltage Max"
+        },
+        "voltage_nominal": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Nominal operating/output voltage (V)",
+          "title": "Voltage Nominal"
+        },
+        "max_current_ma": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Max source/sink or pass-through current (mA)",
+          "title": "Max Current Ma"
+        },
+        "capabilities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Capabilities",
+          "type": "array"
+        },
+        "i2c_addr": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Default 7-bit hex I2C address, e.g. 0x68",
+          "title": "I2C Addr"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "PinSpec",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "currency": {
+      "const": "INR",
+      "default": "INR",
+      "title": "Currency",
+      "type": "string"
+    },
+    "updated_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "parts": {
+      "items": {
+        "$ref": "#/$defs/PartRecord"
+      },
+      "title": "Parts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "updated_at",
+    "disclaimer",
+    "parts"
+  ],
+  "title": "PartsLibrary",
+  "type": "object"
+}

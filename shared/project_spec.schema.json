@@ -1,0 +1,1723 @@
+{
+  "$defs": {
+    "AssemblyStep": {
+      "properties": {
+        "step_number": {
+          "minimum": 1,
+          "title": "Step Number",
+          "type": "integer"
+        },
+        "module_id": {
+          "title": "Module Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "instruction": {
+          "title": "Instruction",
+          "type": "string"
+        },
+        "part_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Part Ids",
+          "type": "array"
+        },
+        "tools": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tools",
+          "type": "array"
+        },
+        "safety_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Safety Note"
+        },
+        "camera_focus": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vec3MM"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "explode_offset_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vec3MM"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "step_number",
+        "module_id",
+        "title",
+        "instruction"
+      ],
+      "title": "AssemblyStep",
+      "type": "object"
+    },
+    "BringupCheckItem": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "inspection",
+            "continuity",
+            "power_no_load",
+            "smoke_test",
+            "firmware",
+            "functional"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "instruction": {
+          "title": "Instruction",
+          "type": "string"
+        },
+        "expected_result": {
+          "title": "Expected Result",
+          "type": "string"
+        },
+        "expected_voltage_v": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Voltage V"
+        },
+        "safety_warning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Safety Warning"
+        },
+        "completed": {
+          "default": false,
+          "title": "Completed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "phase",
+        "title",
+        "instruction",
+        "expected_result"
+      ],
+      "title": "BringupCheckItem",
+      "type": "object"
+    },
+    "ClarificationItem": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Answer"
+        },
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "question"
+      ],
+      "title": "ClarificationItem",
+      "type": "object"
+    },
+    "CompileAttempt": {
+      "properties": {
+        "attempt_no": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Attempt No",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "error",
+            "timeout"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "duration_s": {
+          "minimum": 0,
+          "title": "Duration S",
+          "type": "number"
+        },
+        "errors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Errors",
+          "type": "array"
+        },
+        "stdout_tail": {
+          "default": "",
+          "title": "Stdout Tail",
+          "type": "string"
+        },
+        "stderr_tail": {
+          "default": "",
+          "title": "Stderr Tail",
+          "type": "string"
+        },
+        "fix_summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fix Summary"
+        }
+      },
+      "required": [
+        "attempt_no",
+        "status",
+        "duration_s"
+      ],
+      "title": "CompileAttempt",
+      "type": "object"
+    },
+    "CompileRunResult": {
+      "properties": {
+        "status": {
+          "enum": [
+            "NOT_RUN",
+            "COMPILED",
+            "FAILED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "board_env": {
+          "title": "Board Env",
+          "type": "string"
+        },
+        "attempts": {
+          "items": {
+            "$ref": "#/$defs/CompileAttempt"
+          },
+          "title": "Attempts",
+          "type": "array"
+        },
+        "total_duration_s": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Total Duration S",
+          "type": "number"
+        },
+        "artifact_size_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Size Bytes"
+        },
+        "message": {
+          "default": "",
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "board_env"
+      ],
+      "title": "CompileRunResult",
+      "type": "object"
+    },
+    "DimensionsMM": {
+      "properties": {
+        "l": {
+          "description": "Length in millimeters",
+          "exclusiveMinimum": 0,
+          "title": "L",
+          "type": "number"
+        },
+        "w": {
+          "description": "Width in millimeters",
+          "exclusiveMinimum": 0,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "description": "Height in millimeters",
+          "exclusiveMinimum": 0,
+          "title": "H",
+          "type": "number"
+        }
+      },
+      "required": [
+        "l",
+        "w",
+        "h"
+      ],
+      "title": "DimensionsMM",
+      "type": "object"
+    },
+    "FirmwareFile": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "language": {
+          "default": "cpp",
+          "enum": [
+            "cpp",
+            "c",
+            "ini",
+            "h",
+            "json"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "content"
+      ],
+      "title": "FirmwareFile",
+      "type": "object"
+    },
+    "FirmwareSpec": {
+      "properties": {
+        "board_env": {
+          "default": "esp32dev",
+          "title": "Board Env",
+          "type": "string"
+        },
+        "framework": {
+          "default": "arduino",
+          "title": "Framework",
+          "type": "string"
+        },
+        "target_board": {
+          "default": "ESP32 DevKit v1",
+          "title": "Target Board",
+          "type": "string"
+        },
+        "entry_file": {
+          "default": "src/main.cpp",
+          "title": "Entry File",
+          "type": "string"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/FirmwareFile"
+          },
+          "title": "Files",
+          "type": "array"
+        },
+        "status": {
+          "default": "NOT_RUN",
+          "enum": [
+            "NOT_RUN",
+            "COMPILED",
+            "FAILED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "last_compile": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CompileRunResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "FirmwareSpec",
+      "type": "object"
+    },
+    "HoloBlueprint": {
+      "properties": {
+        "archetype": {
+          "default": "custom",
+          "enum": [
+            "suit",
+            "drone",
+            "robot",
+            "custom"
+          ],
+          "title": "Archetype",
+          "type": "string"
+        },
+        "subtitle": {
+          "default": "AI-generated parametric CAD approximation",
+          "title": "Subtitle",
+          "type": "string"
+        },
+        "camera_distance": {
+          "default": 3.4,
+          "maximum": 10.0,
+          "minimum": 1.2,
+          "title": "Camera Distance",
+          "type": "number"
+        },
+        "target_y": {
+          "default": 0.7,
+          "maximum": 3.5,
+          "minimum": -1.0,
+          "title": "Target Y",
+          "type": "number"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/HoloNode"
+          },
+          "title": "Nodes",
+          "type": "array"
+        },
+        "connectors": {
+          "items": {
+            "$ref": "#/$defs/HoloConnector"
+          },
+          "title": "Connectors",
+          "type": "array"
+        }
+      },
+      "title": "HoloBlueprint",
+      "type": "object"
+    },
+    "HoloConnector": {
+      "properties": {
+        "from_pos": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "From Pos",
+          "type": "array"
+        },
+        "to_pos": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "To Pos",
+          "type": "array"
+        },
+        "mid_lift": {
+          "default": 0.08,
+          "title": "Mid Lift",
+          "type": "number"
+        },
+        "color": {
+          "default": "#5ce1ff",
+          "title": "Color",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_pos",
+        "to_pos"
+      ],
+      "title": "HoloConnector",
+      "type": "object"
+    },
+    "HoloNode": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "default": "",
+          "title": "Role",
+          "type": "string"
+        },
+        "part_instance_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Part Instance Id"
+        },
+        "module_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Module Id"
+        },
+        "feasibility": {
+          "default": "BUILDABLE_NOW",
+          "enum": [
+            "BUILDABLE_NOW",
+            "ADVANCED",
+            "NOT_FEASIBLE"
+          ],
+          "title": "Feasibility",
+          "type": "string"
+        },
+        "shape": {
+          "default": "beveled_box",
+          "enum": [
+            "beveled_box",
+            "cylinder",
+            "torus",
+            "dome",
+            "rotor",
+            "cone",
+            "pcb",
+            "fin_stack",
+            "wheel",
+            "sphere",
+            "capsule",
+            "hex_plate"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "position": {
+          "default": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position",
+          "type": "array"
+        },
+        "rotation": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Rotation",
+          "type": "array"
+        },
+        "size": {
+          "default": [
+            0.3,
+            0.1,
+            0.2
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Size",
+          "type": "array"
+        },
+        "material": {
+          "default": "titanium",
+          "enum": [
+            "titanium",
+            "carbon",
+            "glass",
+            "gold",
+            "copper",
+            "pcb_dark",
+            "rubber",
+            "emissive_cyan",
+            "emissive_volt",
+            "emissive_coral",
+            "emissive_mint"
+          ],
+          "title": "Material",
+          "type": "string"
+        },
+        "spin_axis": {
+          "default": "none",
+          "enum": [
+            "none",
+            "x",
+            "y",
+            "z"
+          ],
+          "title": "Spin Axis",
+          "type": "string"
+        },
+        "spin_speed": {
+          "default": 0.0,
+          "title": "Spin Speed",
+          "type": "number"
+        },
+        "safety_tags": {
+          "items": {
+            "enum": [
+              "mains_voltage",
+              "lithium_battery",
+              "laser",
+              "flying",
+              "human_carrying",
+              "high_current",
+              "sharp_moving_parts"
+            ],
+            "type": "string"
+          },
+          "title": "Safety Tags",
+          "type": "array"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "HoloNode",
+      "type": "object"
+    },
+    "PowerRail": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "voltage_v": {
+          "minimum": 0,
+          "title": "Voltage V",
+          "type": "number"
+        },
+        "source_part": {
+          "title": "Source Part",
+          "type": "string"
+        },
+        "regulator_part": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regulator Part"
+        },
+        "max_current_ma": {
+          "minimum": 0,
+          "title": "Max Current Ma",
+          "type": "number"
+        },
+        "estimated_draw_ma": {
+          "minimum": 0,
+          "title": "Estimated Draw Ma",
+          "type": "number"
+        },
+        "battery_capacity_mah": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Battery Capacity Mah"
+        }
+      },
+      "required": [
+        "name",
+        "voltage_v",
+        "source_part",
+        "max_current_ma",
+        "estimated_draw_ma"
+      ],
+      "title": "PowerRail",
+      "type": "object"
+    },
+    "PowerRailSummary": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "voltage_v": {
+          "title": "Voltage V",
+          "type": "number"
+        },
+        "max_current_ma": {
+          "title": "Max Current Ma",
+          "type": "number"
+        },
+        "estimated_draw_ma": {
+          "title": "Estimated Draw Ma",
+          "type": "number"
+        },
+        "utilization_pct": {
+          "title": "Utilization Pct",
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "warn",
+            "fail"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "estimated_runtime_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Runtime Min"
+        }
+      },
+      "required": [
+        "name",
+        "voltage_v",
+        "max_current_ma",
+        "estimated_draw_ma",
+        "utilization_pct",
+        "status"
+      ],
+      "title": "PowerRailSummary",
+      "type": "object"
+    },
+    "ProjectMetadata": {
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "user_prompt": {
+          "minLength": 1,
+          "title": "User Prompt",
+          "type": "string"
+        },
+        "created_at": {
+          "description": "ISO-8601 timestamp",
+          "title": "Created At",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "category": {
+          "default": "custom",
+          "enum": [
+            "wheeled_robot",
+            "wearable",
+            "iot",
+            "automation",
+            "drone_or_flight",
+            "power_mains",
+            "custom"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "skill_level": {
+          "default": "beginner",
+          "enum": [
+            "beginner",
+            "intermediate",
+            "advanced"
+          ],
+          "title": "Skill Level",
+          "type": "string"
+        },
+        "budget_inr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget Inr"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "summary",
+        "user_prompt",
+        "created_at"
+      ],
+      "title": "ProjectMetadata",
+      "type": "object"
+    },
+    "ProjectModule": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "feasibility": {
+          "enum": [
+            "BUILDABLE_NOW",
+            "ADVANCED",
+            "NOT_FEASIBLE"
+          ],
+          "title": "Feasibility",
+          "type": "string"
+        },
+        "feasibility_reason": {
+          "title": "Feasibility Reason",
+          "type": "string"
+        },
+        "safety_tags": {
+          "items": {
+            "enum": [
+              "mains_voltage",
+              "lithium_battery",
+              "laser",
+              "flying",
+              "human_carrying",
+              "high_current",
+              "sharp_moving_parts"
+            ],
+            "type": "string"
+          },
+          "title": "Safety Tags",
+          "type": "array"
+        },
+        "safety_steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Safety Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "feasibility",
+        "feasibility_reason"
+      ],
+      "title": "ProjectModule",
+      "type": "object"
+    },
+    "RuleCheckReport": {
+      "properties": {
+        "status": {
+          "enum": [
+            "PASS",
+            "WARN",
+            "FAIL"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "error_count": {
+          "default": 0,
+          "title": "Error Count",
+          "type": "integer"
+        },
+        "warning_count": {
+          "default": 0,
+          "title": "Warning Count",
+          "type": "integer"
+        },
+        "info_count": {
+          "default": 0,
+          "title": "Info Count",
+          "type": "integer"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/RuleFinding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "power_budget": {
+          "items": {
+            "$ref": "#/$defs/PowerRailSummary"
+          },
+          "title": "Power Budget",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "RuleCheckReport",
+      "type": "object"
+    },
+    "RuleFinding": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "rule_code": {
+          "title": "Rule Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "part_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Part Ids",
+          "type": "array"
+        },
+        "connection_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Connection Ids",
+          "type": "array"
+        },
+        "suggestion": {
+          "default": "",
+          "title": "Suggestion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "severity",
+        "rule_code",
+        "message"
+      ],
+      "title": "RuleFinding",
+      "type": "object"
+    },
+    "SimAssertion": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "passed",
+        "detail"
+      ],
+      "title": "SimAssertion",
+      "type": "object"
+    },
+    "SimPosePoint": {
+      "properties": {
+        "t": {
+          "title": "T",
+          "type": "number"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "yaw": {
+          "title": "Yaw",
+          "type": "number"
+        },
+        "distance_cm": {
+          "title": "Distance Cm",
+          "type": "number"
+        },
+        "left_speed": {
+          "title": "Left Speed",
+          "type": "number"
+        },
+        "right_speed": {
+          "title": "Right Speed",
+          "type": "number"
+        },
+        "state": {
+          "enum": [
+            "FORWARD",
+            "BACKUP",
+            "TURN_LEFT",
+            "TURN_RIGHT",
+            "STOP"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "collision": {
+          "default": false,
+          "title": "Collision",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "t",
+        "x",
+        "y",
+        "yaw",
+        "distance_cm",
+        "left_speed",
+        "right_speed",
+        "state"
+      ],
+      "title": "SimPosePoint",
+      "type": "object"
+    },
+    "SimulationRunResult": {
+      "properties": {
+        "status": {
+          "enum": [
+            "NOT_RUN",
+            "SIMULATED",
+            "UNSUPPORTED",
+            "FAILED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "engine": {
+          "default": "none",
+          "enum": [
+            "pybullet",
+            "none"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "arena_preset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arena Preset"
+        },
+        "duration_s": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Duration S",
+          "type": "number"
+        },
+        "collision_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Collision Count",
+          "type": "integer"
+        },
+        "min_clearance_cm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Clearance Cm"
+        },
+        "distance_traveled_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Distance Traveled M"
+        },
+        "trajectory": {
+          "items": {
+            "$ref": "#/$defs/SimPosePoint"
+          },
+          "title": "Trajectory",
+          "type": "array"
+        },
+        "obstacles": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Obstacles",
+          "type": "array"
+        },
+        "assertions": {
+          "items": {
+            "$ref": "#/$defs/SimAssertion"
+          },
+          "title": "Assertions",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "message": {
+          "default": "",
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "SimulationRunResult",
+      "type": "object"
+    },
+    "SimulationSpec": {
+      "properties": {
+        "supported": {
+          "default": false,
+          "title": "Supported",
+          "type": "boolean"
+        },
+        "profile": {
+          "default": "none",
+          "enum": [
+            "none",
+            "wheeled_obstacle_avoidance"
+          ],
+          "title": "Profile",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "status": {
+          "default": "NOT_RUN",
+          "enum": [
+            "NOT_RUN",
+            "SIMULATED",
+            "UNSUPPORTED",
+            "FAILED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "last_run": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SimulationRunResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "SimulationSpec",
+      "type": "object"
+    },
+    "SpecPartInstance": {
+      "properties": {
+        "instance_id": {
+          "description": "Unique instance ID, e.g. mcu_1, us_1",
+          "title": "Instance Id",
+          "type": "string"
+        },
+        "library_id": {
+          "description": "Matches parts_library.json when verified",
+          "title": "Library Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "mcu",
+            "motor_driver",
+            "actuator",
+            "sensor",
+            "power",
+            "protection",
+            "passive",
+            "mechanical",
+            "display",
+            "wireless",
+            "indicator",
+            "wiring"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "qty": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Qty",
+          "type": "integer"
+        },
+        "module_id": {
+          "title": "Module Id",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "verified": {
+          "default": false,
+          "description": "True only when matched to verified parts library entry",
+          "title": "Verified",
+          "type": "boolean"
+        },
+        "unverified_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unverified Reason"
+        },
+        "unit_price_inr": {
+          "minimum": 0,
+          "title": "Unit Price Inr",
+          "type": "number"
+        },
+        "price_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price Source"
+        },
+        "datasheet_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Datasheet Url"
+        },
+        "placement_hint": {
+          "default": "",
+          "title": "Placement Hint",
+          "type": "string"
+        },
+        "dimensions_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DimensionsMM"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "safety_tags": {
+          "items": {
+            "enum": [
+              "mains_voltage",
+              "lithium_battery",
+              "laser",
+              "flying",
+              "human_carrying",
+              "high_current",
+              "sharp_moving_parts"
+            ],
+            "type": "string"
+          },
+          "title": "Safety Tags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "instance_id",
+        "library_id",
+        "name",
+        "category",
+        "module_id",
+        "role",
+        "unit_price_inr"
+      ],
+      "title": "SpecPartInstance",
+      "type": "object"
+    },
+    "Vec3MM": {
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Vec3MM",
+      "type": "object"
+    },
+    "VerificationSummary": {
+      "properties": {
+        "spec_status": {
+          "default": "DRAFT",
+          "enum": [
+            "SAMPLE",
+            "DRAFT",
+            "VALIDATED"
+          ],
+          "title": "Spec Status",
+          "type": "string"
+        },
+        "rules_status": {
+          "default": "NOT_RUN",
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "WARN",
+            "FAIL"
+          ],
+          "title": "Rules Status",
+          "type": "string"
+        },
+        "firmware_status": {
+          "default": "NOT_RUN",
+          "enum": [
+            "NOT_RUN",
+            "COMPILED",
+            "FAILED"
+          ],
+          "title": "Firmware Status",
+          "type": "string"
+        },
+        "simulation_status": {
+          "default": "NOT_RUN",
+          "enum": [
+            "NOT_RUN",
+            "SIMULATED",
+            "UNSUPPORTED",
+            "FAILED"
+          ],
+          "title": "Simulation Status",
+          "type": "string"
+        },
+        "hardware_status": {
+          "default": "NOT_TESTED",
+          "enum": [
+            "NOT_TESTED",
+            "VERIFIED_ON_HARDWARE"
+          ],
+          "title": "Hardware Status",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "title": "VerificationSummary",
+      "type": "object"
+    },
+    "WireConnection": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "from_part": {
+          "title": "From Part",
+          "type": "string"
+        },
+        "from_pin": {
+          "title": "From Pin",
+          "type": "string"
+        },
+        "to_part": {
+          "title": "To Part",
+          "type": "string"
+        },
+        "to_pin": {
+          "title": "To Pin",
+          "type": "string"
+        },
+        "net_type": {
+          "enum": [
+            "power",
+            "gnd",
+            "digital",
+            "analog",
+            "pwm",
+            "i2c_sda",
+            "i2c_scl",
+            "uart_tx",
+            "uart_rx",
+            "spi",
+            "motor",
+            "signal"
+          ],
+          "title": "Net Type",
+          "type": "string"
+        },
+        "signal_name": {
+          "title": "Signal Name",
+          "type": "string"
+        },
+        "voltage_v": {
+          "minimum": 0,
+          "title": "Voltage V",
+          "type": "number"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "from_part",
+        "from_pin",
+        "to_part",
+        "to_pin",
+        "net_type",
+        "signal_name",
+        "voltage_v"
+      ],
+      "title": "WireConnection",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "metadata": {
+      "$ref": "#/$defs/ProjectMetadata"
+    },
+    "clarifications": {
+      "items": {
+        "$ref": "#/$defs/ClarificationItem"
+      },
+      "title": "Clarifications",
+      "type": "array"
+    },
+    "modules": {
+      "items": {
+        "$ref": "#/$defs/ProjectModule"
+      },
+      "title": "Modules",
+      "type": "array"
+    },
+    "parts": {
+      "items": {
+        "$ref": "#/$defs/SpecPartInstance"
+      },
+      "title": "Parts",
+      "type": "array"
+    },
+    "connections": {
+      "items": {
+        "$ref": "#/$defs/WireConnection"
+      },
+      "title": "Connections",
+      "type": "array"
+    },
+    "power_rails": {
+      "items": {
+        "$ref": "#/$defs/PowerRail"
+      },
+      "title": "Power Rails",
+      "type": "array"
+    },
+    "firmware": {
+      "$ref": "#/$defs/FirmwareSpec"
+    },
+    "assembly_steps": {
+      "items": {
+        "$ref": "#/$defs/AssemblyStep"
+      },
+      "title": "Assembly Steps",
+      "type": "array"
+    },
+    "simulation": {
+      "$ref": "#/$defs/SimulationSpec"
+    },
+    "bringup_checklist": {
+      "items": {
+        "$ref": "#/$defs/BringupCheckItem"
+      },
+      "title": "Bringup Checklist",
+      "type": "array"
+    },
+    "verification": {
+      "$ref": "#/$defs/VerificationSummary"
+    },
+    "rule_report": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RuleCheckReport"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "holo_blueprint": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HoloBlueprint"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "metadata",
+    "firmware",
+    "simulation",
+    "verification"
+  ],
+  "title": "ProjectSpec",
+  "type": "object"
+}
