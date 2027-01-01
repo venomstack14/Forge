@@ -25,6 +25,8 @@ from app.services.holo_enricher import enrich_hologram_blueprint
 from app.services.parts_library import load_parts_library
 from app.services.rule_checker import run_rule_checks
 from app.services.spec_validator import ground_and_validate_spec
+from app.services.firmware_runner import compile_firmware
+from app.services.simulation_runner import run_wheeled_simulation
 
 settings = get_settings()
 
@@ -149,3 +151,21 @@ def generate_hologram(body: HologramRequest) -> GenerateSpecResponse:
     grounded_spec.rule_report = report
     grounded_spec.verification.rules_status = report.status
     return GenerateSpecResponse(spec=grounded_spec, grounding_warnings=warnings)
+
+
+@app.post("/api/projects/compile")
+def compile_project(spec: ProjectSpec):
+    result = compile_firmware(spec)
+    spec.firmware.status = result.status
+    spec.firmware.last_compile = result
+    spec.verification.firmware_status = result.status
+    return result
+
+
+@app.post("/api/projects/simulate")
+def simulate_project(spec: ProjectSpec):
+    result = run_wheeled_simulation(spec)
+    spec.simulation.status = result.status
+    spec.simulation.last_run = result
+    spec.verification.simulation_status = result.status
+    return result
