@@ -51,7 +51,7 @@ type ClarifyResponse = {
   questions: Array<{ id: string; question: string; options: string[]; required: boolean }>
 }
 
-const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+const API = import.meta.env.VITE_API_URL || ''
 
 const demoProject: ProjectSpec = {
   metadata: { id: 'demo-obstacle-rover', title: 'Obstacle Avoidance Rover', summary: 'A safe two-wheel ESP32 rover prototype with ultrasonic sensing.', category: 'wheeled_robot', skill_level: 'beginner', budget_inr: 4500 },
